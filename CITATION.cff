@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper and this artifact."
+title: "ObddLB: Lean 4 formalization of OBDD(∧) lower bounds for random k-CNF"
+type: software
+license: Apache-2.0
+version: "1.0.0"
+authors:
+  - name: "Stelios Anagnostopoulos"
+    affiliation: "Independent Researcher"
+repository-code: "https://github.com/sanagnos/obdd-random-kcnf"
+preferred-citation:
+  type: article
+  title: "Exponential OBDD Lower Bounds for Random k-CNFs in Every Variable Order: Refutations and Compilation"
+  authors:
+    - name: "Stelios Anagnostopoulos"
+  year: 2026
+  identifiers:
+    - type: other
+      value: "arXiv identifier to be added"

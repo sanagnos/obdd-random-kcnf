@@ -1,0 +1,189 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[draft]{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tikz}
+\lstnewenvironment{leanlisting}{\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,mathescape=true,breaklines=true,breakindent=3em,aboveskip=2.5pt,belowskip=2.5pt}}{}
+
+% Subsections are unnumbered, so that section numbers never collide with statement numbers
+% (e.g. Section 6.2 vs Lemma 6.2); a label on a subsection resolves to its section.
+\setcounter{secnumdepth}{1}
+\makeatletter
+\newcommand{\sublabel}[1]{\phantomsection\protected@edef\@currentlabel{\thesection}\label{#1}}
+\makeatother
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\vars}{\mathrm{vars}}
+\newcommand{\Cr}{\mathrm{Cr}}
+\newcommand{\cw}{\mathrm{cw}}
+\newcommand{\OBDDand}{\mathrm{OBDD}(\wedge)}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\aorient}{\alpha_{\mathrm{orient}}}
+
+\newif\ifleanfull \leanfulltrue
+% Statement numbers and citation numbers are those of the paper: they are read from main.aux.
+\makeatletter\AtBeginDocument{\begingroup\makeatletter\InputIfFileExists{main.aux}{}{\@latex@warning@no@line{main.aux not found: compile main.tex first}}\endgroup}\makeatother
+\title{Formal statements and verification tables\\ \large ancillary document for\\ ``Exponential OBDD Lower Bounds for Random $k$-CNFs\\ in Every Variable Order: Refutations and Compilation''}
+\author{Stelios Anagnostopoulos}
+\date{10 November 2026}
+\begin{document}
+\maketitle
+
+This document accompanies the paper; the Lean sources are those of commit \texttt{0b276ff} of the research repository (43 files, 8{,}475 lines), which the ancillary files and the artifact repository reproduce. It contains, in this order: the verification tables of the paper's Appendix~\ref{app:lean} in their long form, with a note on each row; a guide to reading the formal statements; and the listings of the formal statements and of every definition they use, cut verbatim from the Lean sources by the script \texttt{lean\_excerpt.py}, which also checks that the excerpt is current. Theorem, section and citation numbers are those of the paper; ``the paper'' and ``this appendix'' in text taken from earlier versions of the paper's Appendix~\ref{app:lean} refer to the paper and to this document.
+
+\section*{Verification tables}
+
+\paragraph{The basis of each result.} A result is \emph{Lean end to end} if the formal statement has no hypothesis beyond those of the paper's statement. It is \emph{conditional} if the formal statement has a hypothesis of one of two kinds, which is shown: a theorem from the literature, stated in its own random model, with the transfer to our model formalized; or the conclusion of Lemma~\ref{lem:giant}(a), a lemma of this paper stated in our model, whose proof from the literature is pen-and-paper. Everything else is \emph{pen-and-paper}. ``Every signing'' means that the formal statement holds, with probability tending to $1$ over the supports, simultaneously for every signing of them (Remark~\ref{rem:signs}).
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.69\textwidth}}
+\hline
+\textbf{Result} & \textbf{Basis; Lean statement; hypothesis of the machine check} \\
+\hline
+\endhead
+Theorem~\ref{thm:main}; Theorem~\ref{thm:ext}(i) & Lean end to end, and for every signing. \texttt{random\_kcnf\_obdd\_size\_semantic}, \texttt{random\_kcnf\_obddr\_size\_semantic}; \texttt{random\_kcnf\_obdd\_size\_allsigns} \\
+\noalign{\vskip 4pt}
+Theorems~\ref{thm:struct} and~\ref{thm:structp}, $\OBDDand$ and $\mathrm{OBDD}(\wedge,\mathrm r)$ & Lean end to end. \texttt{criterion\_obdd}, \texttt{criterion\_obddr}, for every integer $R\ge\max\big(1,(k(\beta+1)-2\beta)/(\beta-1)\big)$, of which the $R$ of Theorem~\ref{thm:structp} is the least \\
+\noalign{\vskip 4pt}
+Theorem~\ref{thm:ext}(ii); Theorem~\ref{thm:Dsdd}; the SDD and d-SDNNF parts of Theorems~\ref{thm:struct} and~\ref{thm:structp} & Pen-and-paper \\
+\noalign{\vskip 4pt}
+The robust form of Theorem~\ref{thm:threshold}(i) (Section~\ref{sec:compile}: final label with a part of density more than $d$) & Lean end to end, and for every signing. \texttt{random\_kcnf\_dense\_compile\_allsigns}. The line found is before the last, its label differs from the final label and has hereditary density at most $d$ \\
+\noalign{\vskip 4pt}
+Theorem~\ref{thm:threshold}(i), the statement about derivations (a line computes $\bigwedge F$), $\alpha>1/(k-1)$ & Lean end to end, and for every signing. \texttt{random\_kcnf\_labelfree\_above\_allsigns}, with some $d\in(1/(k-1),\alpha)$: in every derivation, every line whose function is $\bigwedge F$ is preceded by a line with $2^r\le N+2$, $r>cn$, that does not compute $\bigwedge F$ and whose label has hereditary density at most $d$ (\texttt{LabelFreeCompileEvent}) \\
+\noalign{\vskip 4pt}
+Theorem~\ref{thm:threshold}(i), the statement about derivations, every $\alpha>0$ and every $d>1/(k-1)$ (used in the paper for $1/(k(k-1))<\alpha\le1/(k-1)$ and for a prescribed $d$) & Conditional on Lemma~\ref{lem:giant}(a), for every signing. \texttt{random\_kcnf\_labelfree\_dense\_allsigns}, the same event. \emph{Hypothesis (the giant-part hypothesis):} for a constant $d>1/(k-1)$, with probability tending to $1$ some set of clause positions has more than $d$ times as many positions as the union of its supports has variables. This is the conclusion of Lemma~\ref{lem:giant}(a), in our model, which holds for every $\alpha>1/(k(k-1))$; it is not a theorem of the literature, and its proof from~\cite[Thm.~1 and Cor.~2]{BCOK14} is pen-and-paper \\
+\noalign{\vskip 4pt}
+Theorem~\ref{thm:threshold}(i), the formula as drawn (not for every signing) & \texttt{random\_kcnf\_labelfree\_above} for $\alpha>1/(k-1)$, Lean end to end; \texttt{random\_kcnf\_labelfree\_dense} in general, conditional on Lemma~\ref{lem:giant}(a) \\
+\noalign{\vskip 4pt}
+Theorem~\ref{thm:threshold}(i), the core of the four statements above & Lean end to end, and for every signing. \texttt{labelfree\_core}: with probability tending to $1$, for every signing, \emph{if} some set of clause positions has density more than $d$ (the giant-part hypothesis, here an antecedent inside the event) then \texttt{LabelFreeCompileEvent d c} holds \\
+\noalign{\vskip 4pt}
+Theorem~\ref{thm:threshold}(i) for derivations that build $\bigwedge F$ (a special case), $\alpha>1/(k-1)$ & Lean end to end, and for every signing. \texttt{random\_kcnf\_compile\_above\_inter\_allsigns}, with some $d\in(1/(k-1),\alpha)$ and the same properties of the line found \\
+\noalign{\vskip 4pt}
+Theorem~\ref{thm:threshold}(i) for derivations that build $\bigwedge F$, $1/(k(k-1))<\alpha\le1/(k-1)$ & Conditional on Lemma~\ref{lem:giant}(a), for every signing. \texttt{random\_kcnf\_compile\_dense\_inter\_allsigns}. \emph{Hypothesis:} the giant-part hypothesis, stated in the row for Theorem~\ref{thm:threshold}(i) above \\
+\noalign{\vskip 4pt}
+Theorem~\ref{thm:threshold}(ii), $\alpha<1/(k(k-1))$ & Conditional on the component bound, for every signing. \texttt{random\_kcnf\_poly\_compile\_allsigns}. \emph{Hypothesis:} for a constant $K$, with probability tending to $1$ every connected component of $H_k(n,\lfloor\alpha n\rfloor)$, the uniformly random set of $\lfloor\alpha n\rfloor$ distinct $k$-subsets of the variables, has at most $K\ln n$ vertices. This is~\cite[Thm.~10(i)]{BCOK14}, for $\alpha<1/(k(k-1))$; it is attributed in~\cite[\S1.1]{BCOK14} to~\cite{SPS85}, which was not consulted (Appendix~\ref{app:sources}). The transfer to our model is formalized \\
+\noalign{\vskip 4pt}
+Theorem~\ref{thm:threshold}(ii), $\alpha=1/(k(k-1))$ & Pen-and-paper (Remark~\ref{rem:equality}); the formal statement of the row above does not cover the endpoint \\
+\noalign{\vskip 4pt}
+Theorem~\ref{thm:final}, OBDDs & Conditional on two hypotheses, for every signing. \texttt{random\_kcnf\_final\_obdd\_fps\_allsigns}. \emph{Hypotheses:} (1) for some $\delta>0$, with probability tending to $1$, among $\lfloor\alpha n\rfloor$ independent uniform $k$-multisubsets of the variables every nonempty set $V$ of variables contains fewer than $(1-\delta)|V|$; this is~\cite[Thm.~2.2]{FPS13} in its own model, for $\alpha<\aorient(k)$, and the transfer to our model (Lemma~\ref{lem:fps}) is formalized for this reading of their model; (2) the giant-part hypothesis of Theorem~\ref{thm:threshold}(i) above, the conclusion of Lemma~\ref{lem:giant}(a) \\
+\noalign{\vskip 4pt}
+Theorem~\ref{thm:final}, d-SDNNF, SDD and structured DNNF & Pen-and-paper \\
+\noalign{\vskip 4pt}
+Corollary~\ref{cor:essential} & Conditional on one hypothesis, for every signing. \texttt{random\_kcnf\_essential\_fps\_allsigns}: with probability tending to $1$, for every signing of the supports and every clause position $i$, some assignment falsifies the clause at position $i$ and satisfies the clause at every other position (\texttt{EssentialEvent}). \emph{Hypothesis:} hypothesis (1) of the row for Theorem~\ref{thm:final}, that is,~\cite[Thm.~2.2]{FPS13} in its own model; the giant-part hypothesis is not used. \texttt{random\_kcnf\_essential\_fps} is the same for the formula as drawn \\
+\hline
+\end{longtable}}
+The densities $1/(k(k-1))$ and $\aorient(k)$ do not occur in the formal statements: they enter only through the hypotheses of the conditional rows, which the cited theorems and Lemma~\ref{lem:giant}(a) supply on the stated ranges.
+
+
+\clearpage
+\paragraph{Lemmas and intermediate statements.}
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.5\textwidth}}
+\hline
+\textbf{Statement} & \textbf{Lean (machine-checked)} \\
+\hline
+\endhead
+Prop.~\ref{prop:width} (size $\ge\cw-2$), and its converse used in Prop.~\ref{prop:rate}(a) & \texttt{OBDD.cutWidth\_le}; \texttt{exists\_obdd\_le} \\
+\noalign{\vskip 4pt}
+Every OBDD computes exactly one function & \texttt{OBDD.exists\_isEval}, \texttt{OBDD.isEval\_unique}; \texttt{OBDD.fn}, \texttt{OBDD.computes\_iff} \\
+\noalign{\vskip 4pt}
+$\OBDDand$ and $\mathrm{OBDD}(\wedge,\mathrm r)$ refutations, and their label sequences & \texttt{ObddRefutation}, \texttt{ObddRRefutation}; \texttt{toRefutation}, \texttt{toRRefutation}, \texttt{computes\_label}; converse \texttt{ofLabels} \\
+\noalign{\vskip 4pt}
+$\mathrm{OBDD}(\wedge,\mathrm r)$ derivations whose lines are OBDDs, with designated labels; ``builds $\bigwedge F$'' & \texttt{ObddRDerivation}, \texttt{ObddRDerivation.computes\_label}, \texttt{ObddRDerivation.Builds} \\
+\noalign{\vskip 4pt}
+The one-order system is inhabited (non-vacuity) & \texttt{SemanticExample.nonempty} \\
+\noalign{\vskip 4pt}
+Lemma~\ref{lem:nand}, Lemma~\ref{lem:rect} & \texttt{nand\_width}, \texttt{nand\_rect\_cover} \\
+\noalign{\vskip 4pt}
+Lemma~\ref{lem:steiner} & \texttt{steiner} \\
+\noalign{\vskip 4pt}
+Lemma~\ref{lem:A}, Remark~\ref{rem:restrict} & \texttt{lemmaA}, \texttt{lemmaA\_restrict} (the latter with some constants $s_i,t_i$ in place of the signs of the literals of $C_i$, as in Lemma~\ref{lem:nand}, which is all the uses of Remark~\ref{rem:restrict} need; core: \texttt{rHall}) \\
+\noalign{\vskip 4pt}
+Lemma~\ref{lem:B} & \texttt{lemmaB} (with ``at least'' in place of ``more than'', which is all Theorem~\ref{thm:D} uses) \\
+\noalign{\vskip 4pt}
+Theorem~\ref{thm:D} & \texttt{theoremD} (via \texttt{greedy}, \texttt{nu\_union\_le}, \texttt{dense\_nu}), a direct proof used by the one-order theorem; \texttt{theoremD\_of\_reorder} re-derives it from Theorem~\ref{thm:Dr} \\
+\noalign{\vskip 4pt}
+Theorem~\ref{thm:Dr} & \texttt{theoremD\_reorder}; with the sub-critical stopping line, \texttt{theoremD\_reorder\_subcrit} \\
+\noalign{\vskip 4pt}
+Corollary~\ref{cor:compile}, first part, including that the line found is intermediate & \texttt{ObddRDerivation.wide\_of\_dense}, for derivations whose lines are OBDDs; label forms \texttt{theoremD\_dense}, \texttt{theoremD\_dense\_subcrit}. The export gives a line before the last, with a label different from the final one and of hereditary density at most $\rho$, hence not containing $W$ \\
+\noalign{\vskip 4pt}
+Corollary~\ref{cor:compile}, second part & \texttt{random\_kcnf\_compile\_above\_inter} (for $\alpha>1/(k-1)$, with the label of the line found); \texttt{random\_kcnf\_compile} (a line before the last) \\
+\noalign{\vskip 4pt}
+Lemma~\ref{lem:R}; Corollary~\ref{cor:R} & \texttt{lemmaR}; \texttt{dense\_of\_implies} \\
+\noalign{\vskip 4pt}
+Corollary~\ref{cor:essential}, deterministic part & \texttt{essential\_of\_expansion}: under expansion at rate $\beta>k/2$ up to $t_0$ clauses and hereditary density at most $\rho$, with $0\le\rho\le1$ and $\rho(t_0+k-1)<t_0$, for every clause $C$ of $F$ some assignment satisfies $F\setminus\{C\}$ and falsifies $C$ \\
+\noalign{\vskip 4pt}
+Theorem~\ref{thm:threshold}(i), deterministic part & \texttt{ObddRDerivation.trunc} (a derivation cut after a line), \texttt{GenEvent.compile\_labelfree} \\
+\noalign{\vskip 4pt}
+Lemma~\ref{lem:exp}; at a general rate (Remark~\ref{rem:compile}) & \texttt{expFail\_prob\_le}; \texttt{expFail\_prob\_le\_gen}, with $1/\kappa$ rounded up to an integer \\
+\noalign{\vskip 4pt}
+Lemma~\ref{lem:balls} & \texttt{heavy\_prob\_le}, \texttt{bad\_card\_le}, \texttt{ball\_card\_le\_of\_not\_bad}, \texttt{d0Of\_spec}; assembled with Lemma~\ref{lem:exp}, for every $R$ and every $\eps_0\le1$, in \texttt{ballEvent\_whp} (rate $k-\frac54$) and \texttt{genEvent\_whp} (general rate); for the main theorem, inside \texttt{hypEvent\_whp} \\
+\noalign{\vskip 4pt}
+Proposition~\ref{prop:rate}(a) & \texttt{cutWidth\_le\_boundary}, \texttt{exists\_obdd\_boundary}: some OBDD with at most $n(1+2^w)$ internal nodes (reduced OBDDs are not defined in the development) \\
+\noalign{\vskip 4pt}
+Theorem~\ref{thm:threshold}(ii) for $\alpha<1/(k(k-1))$, deterministic part & \texttt{exists\_derivation\_of\_boundary}, \texttt{exists\_order\_of\_compLe}, \texttt{poly\_compile\_of\_compLe}; the transfer from $H_k(n,m)$: \texttt{prob\_bad\_le} \\
+\noalign{\vskip 4pt}
+Proposition~\ref{prop:final}(i), and satisfiability & \texttt{propFinal\_cert}, \texttt{propFinal\_sat}, with $W$ of density more than $d$ and a cut of width at least $2^q$, $Bq\ge(d-1/\beta)t_0-|\mathrm{Bad}|$; on the random events, \texttt{GenEvent.final} \\
+\noalign{\vskip 4pt}
+Lemma~\ref{lem:fps}, for $m$ independent uniform $k$-multisubsets & \texttt{subcrit\_of\_fps}, \texttt{SubcritEvent.herDens}: on the event, hereditary density at most $\max(1-\delta,0)$, non-strict, which is what Proposition~\ref{prop:final} uses \\
+\noalign{\vskip 4pt}
+Remark~\ref{rem:signs} & \texttt{suppEvent\_whp}, \texttt{SuppDense.dense}, and the \texttt{\_allsigns} theorems of the first table \\
+\hline
+\end{longtable}}
+\noindent\textbf{Pen-and-paper} (not machine-checked): Lemmas~\ref{lem:Bv} and~\ref{lem:sdnnf}, Theorem~\ref{thm:Dsdd} (one vtree or changing vtrees, refutations and derivations), Theorem~\ref{thm:ext}(ii), Remark~\ref{rem:sdnnf}, the SDD rectangle bound of Appendix~\ref{app:conv}, Proposition~\ref{prop:final}(ii), and with them every statement about SDD, d-SDNNF or structured DNNF lines; Lemma~\ref{lem:giant} (which imports the limit theorems of~\cite{BCOK14}); Lemma~\ref{lem:fps} for the description of the model of~\cite{FPS13} by hash values; Proposition~\ref{prop:rate}(b), which imports nothing, and~(c) (which imports the component bounds of~\cite{BCOK14} and the near-threshold asymptotics of~\cite{BR17}, checked by direct expansion); the statement that the reduced OBDD is no larger than the one constructed for Proposition~\ref{prop:rate}(a); Remarks~\ref{rem:k2}, \ref{rem:lemA}, \ref{rem:sep} and~\ref{rem:models}; Remarks~\ref{rem:product}, \ref{rem:halves} and~\ref{rem:dstop}; Remark~\ref{rem:equality}, with it Theorem~\ref{thm:threshold}(ii) at $\alpha=1/(k(k-1))$, and the paragraphs that follow it in Appendix~\ref{app:proofs}, of which ``Sublinear excess'' imports~\cite[Thm.~1]{BR17} and~\cite[Lemma~9.5]{BR16}; Remark~\ref{rem:slow}, which imports~\cite[Thm.~1]{BR17} (of what its proof uses, Lemma~\ref{lem:A}, Proposition~\ref{prop:width}, the satisfiability step of Proposition~\ref{prop:final} and, for each fixed $n$, the union bound of Lemma~\ref{lem:exp} at a general rate are machine-checked; its other steps are pen-and-paper); Remark~\ref{rem:width} (of what it uses, the bound~\eqref{eq:nu} and the expansion and ball events are machine-checked; the existence of a dense part, the deductions, Lemma~\ref{lem:Bv} and the construction of a vtree from a tree decomposition are pen-and-paper); Proposition~\ref{prop:weak} and the tree-like $\mathrm{CP}^*$ simulation of Appendix~\ref{app:related}; and the parts of statements in machine-checked rows beyond the forms stated there: Lemma~\ref{lem:B} with ``more than''; Remark~\ref{rem:restrict} with the signs of the literals of $C_i$; Theorem~\ref{thm:struct} as stated with $\Omega(\cdot)$ (only its explicit form, Theorem~\ref{thm:structp}, is in Lean, and the step between them is one line); Proposition~\ref{prop:final}(i) as stated, for $W$ of density at least $d$ and width more than $2^r$ (Lean has density more than $d$ and width at least $2^q$ with $Bq\ge(d-1/\beta)t_0-|\mathrm{Bad}|$); and Lemma~\ref{lem:fps} with the strict inequality `less than $1-\delta_H$' for nonempty subfamilies.
+
+
+The two refutation theorems use the parameters of Section~\ref{sec:random} ($\beta=k-\frac54$, $\rho=\frac45$, $R=4k-5$); the compilation and final-OBDD statements choose $\beta$, $\rho$ and $R$ as in the paper's proofs (\texttt{rate\_params}). The constants $\delta$, $B$, $c$ and the failure bound $32A^4\beta/n+e^{-xn/(4k)}$ are explicit inside the proofs (\texttt{hypEvent\_whp}, \texttt{expFail\_prob\_le}, \texttt{heavy\_prob\_le}); the exported theorems state only $\exists c>0$ and that the failure probability tends to $0$. Their conclusion is $2^r\le N+2$ with $r>cn$, where $N$ counts internal nodes, so the node counts in the theorems include the two sinks. In the compilation statements the line found is strictly before the last, its label differs from the final label, and its label has hereditary density at most $d$. The first two properties are what ``intermediate'' means for the robust form and for derivations that build $\bigwedge F$. In the label-free statements (\texttt{LabelFreeCompileEvent}) there is no designated final label; the line found is strictly before the line that computes $\bigwedge F$, does not itself compute $\bigwedge F$, and has a label of hereditary density at most $d$, exactly as in Theorem~\ref{thm:threshold}(i). The proofs give a label of hereditary density at most some $\rho<\min(1,d)$, which is the paper's ``sub-critical''; the formal statements export only the bound $d$, which is enough to exclude the dense part. That $F$ has a part denser than $d$ is not part of the event: it is the antecedent in \texttt{labelfree\_core} and the exported $d<\alpha$ in \texttt{random\_kcnf\_labelfree\_above\_allsigns}. In the formal statement of Theorem~\ref{thm:threshold}(ii), which is used for $\alpha<1/(k(k-1))$, for every signing there exist an order and a derivation building $\bigwedge F$ in that order, with at most $n(1+n^{K'})$ internal nodes on each line for a constant $K'$ common to all signings. A derivation is an \texttt{ObddRDerivation}: every line carries its designated label, and ``builds $\bigwedge F$'' means that the last label is $F$.
+
+
+\section*{The formal statements}
+
+This part lets a reader check, without building anything, that the Lean theorems say what the paper's theorems say: first Theorems~\ref{thm:main} and~\ref{thm:ext}(i), in detail, then the statements behind Theorems~\ref{thm:struct}, \ref{thm:threshold} and~\ref{thm:final} (``The later statements'' below). Theorems~\ref{thm:main} and~\ref{thm:ext}(i) are \texttt{random\_kcnf\_obdd\_size\_semantic} and \texttt{random\_kcnf\_obddr\_size\_semantic}, which quantify over refutations whose lines are OBDDs. The label forms \texttt{random\_kcnf\_obdd\_size} and \texttt{random\_kcnf\_obddr\_size}, from which they are derived, are shown too. The listings below are cut verbatim from the Lean sources (\texttt{ObddLB/} in the repository, \texttt{anc/ObddLB/} in the ancillary files) by a script, which also checks that the excerpt is current (\texttt{tools/lean\_excerpt.py} in the repository, \texttt{anc/lean\_excerpt.py} in the ancillary files); proofs are omitted, as are the docstrings of \texttt{label}, \texttt{label\_spec} and \texttt{computes\_label}, the \texttt{open Classical in} lines and the fields of \texttt{ofLabels} (marked ``fields omitted''). Non-ASCII symbols are typeset as mathematics. They contain every definition that these four statements use, apart from Lean and Mathlib basics (\texttt{Finset}, \texttt{Fin}, \texttt{Tendsto}, \texttt{atTop}, \texttt{nhds}, $\lfloor\cdot\rfloor_+=$ \texttt{Nat.floor}). They also show the evaluation function \texttt{OBDD.eval} behind \texttt{OBDD.fn} with \texttt{isEval\_unique}, so that \texttt{OBDD.fn B} is visibly the unique function given by the node equations; the bridge between OBDD lines and labels (\texttt{label}, \texttt{toRefutation}, \texttt{computes\_label}, \texttt{ofLabels}); and the non-vacuity witness \texttt{SemanticExample.nonempty}.
+
+\paragraph{Model.} A clause is a finite set of literals. An OBDD in order $\pi$ is a DAG of nodes labelled by variables whose labels strictly increase in $\pi$ along every edge, with two sinks. It computes $f$ if the solution of its node equations at the root is $f$. Every OBDD computes exactly one function: its node equations have a solution (\texttt{OBDD.exists\_isEval}, by evaluation along the order) and only one (\texttt{OBDD.isEval\_unique}). An $\OBDDand$ refutation (\texttt{ObddRefutation}) is a sequence of OBDDs in one order, each computing, as a function, a clause of $F$ or the conjunction of the functions of two earlier lines, and the last computing the constant $0$. An $\mathrm{OBDD}(\wedge,\mathrm r)$ refutation (\texttt{ObddRRefutation}) gives each line its own injective order, requires the premises of a conjunction to share an order, and adds reordering steps. An order is an injective map to $\N$, and ``share an order'' means equality of these maps, which is stricter than equality of the induced linear orders. Nothing is lost: whether a diagram respects an order depends only on the induced linear order, so every refutation can first re-encode each line's order by ranks, after which equal linear orders are equal maps. These are the systems of Sections~\ref{sec:prelim} and~\ref{sec:ext}: OBDDs need not be reduced, and there is no weakening.
+
+The core of the development works with labels. A label refutation is a sequence of clause sets, each a singleton $\{C\}$ with $C\in F$ or the union of two earlier ones (with per-line orders and reordering steps for $\mathrm{OBDD}(\wedge,\mathrm r)$), ending in an unsatisfiable label. The bridge \texttt{toRefutation} (resp.\ \texttt{toRRefutation}) assigns labels to the lines of a refutation, and \texttt{computes\_label} shows by induction that each line computes the conjunction of its label. Conversely, \texttt{ofLabels} turns a label refutation and OBDDs computing its labels into a refutation, so the statements about refutations are not weaker than those about label sequences. \texttt{SemanticExample.nonempty} exhibits a refutation of $\{x_0\},\{\bar x_0\}$, so the one-order system is inhabited. The only informal step left is that these definitions are the systems of the literature. Our $\mathrm{OBDD}(\wedge,\mathrm r)$ conjunction rule lets the result take any order (Section~\ref{sec:ext}), which is more permissive than~\cite{IKRS20,BIKRS21} and only strengthens the lower bound.
+
+Cuts are threshold sets $\{v:\pi(v)<s\}$, $s\in\N$. A random formula is a tuple of $\lfloor\alpha n\rfloor$ clauses, each a $k$-subset of the variables with a sign map, and probabilities are uniform averages over all tuples. For $n<k$ there are no clauses, so when $\lfloor\alpha n\rfloor\ge1$ the type of tuples is empty. The average over an empty type is $0$ by convention (\texttt{favg} divides by the cardinality, and division by $0$ is $0$ in Lean), so the failure probability is $0$ there. The exported statements are asymptotic in $n$, so this convention does not matter.
+
+
+\paragraph{How to read the statement.}
+\begin{itemize}[nosep]
+\item \emph{The random model.} \texttt{Vendor.Clause n k} is a pair of a $k$-subset of the variables \texttt{Fin n} and a sign for each of its variables, so it has $2^k\binom nk$ elements. A formula is a tuple \texttt{w : Fin m $\to$ Vendor.Clause n k} with $m=\lfloor\alpha n\rfloor$, and \texttt{favg} is the uniform average over all such tuples. So \texttt{favg (fun w => if E w then 0 else 1)} is the probability that $E$ fails when the $m$ clauses are drawn independently and uniformly, with replacement, which is the model of Section~\ref{sec:random}. \texttt{formulaOf w} is the set of distinct clauses.
+\item \emph{Refutations.} An \texttt{ObddRefutation F pos} is a sequence of OBDDs in the order \texttt{pos} whose functions satisfy the rules of Section~\ref{sec:prelim}: each is the function of a clause of $F$ or the conjunction of the functions of two earlier lines, and the last is constantly false. An \texttt{ObddRRefutation F} gives line $j$ its own injective order \texttt{ord j}, requires the premises of a conjunction to share an order, and also allows reordering, a line with the function of an earlier line (Section~\ref{sec:ext}). \texttt{SemSizeEvent c w} quantifies over every injective order \texttt{pos} of the variables and every such refutation. Its conclusion is a line with $2^r\le N+2$ for some integer $r>cn$, where $N$ counts the internal nodes of that line's own OBDD and $2$ counts the sinks. So that line's OBDD has more than $2^{cn}$ nodes. Here $N$ counts all internal nodes, reachable from the root or not. Deleting the unreachable ones changes no line's function, so applying the theorem to the pruned refutation bounds the reachable nodes too. The label forms use a \texttt{Refutation}, which records each line by its label (Section~\ref{sec:prelim}), or an \texttt{RRefutation}, which also gives each line an injective order; \texttt{SizeEvent c w} quantifies over every such label sequence and every choice of OBDDs \texttt{D j} that compute the lines' conjunctions $\bigwedge S_j$.
+\item \emph{OBDDs.} An \texttt{OBDD} in the order \texttt{pos} has internal nodes \texttt{Fin N}, each with a variable and two children (internal nodes or sinks \texttt{Sum.inr b}), and \texttt{pos} strictly increases along every edge between internal nodes. \texttt{Computes f} says that a solution of the node equations, evaluated at the root, is $f$. A solution always exists and is unique (\texttt{exists\_isEval}, below, and \texttt{isEval\_unique}), so every OBDD computes exactly one function. \texttt{OBDD.fn B} is that function, the evaluation of the root, and \texttt{computes\_iff} says that \texttt{B} computes $f$ exactly when $f$ is \texttt{B.fn}.
+\item \emph{With high probability.} Both theorems state that the failure probability tends to $0$. Their common proof (\texttt{hypEvent\_whp} in \texttt{Random/Main.lean}) shows the explicit bound
+\[
+ \Pr[\text{failure}]\ \le\ \frac{32A^4\beta}{n}+\exp\!\Big(-\frac{x}{4k}\,n\Big)\qquad\text{for } n\ge N_0(k,\alpha),
+\]
+with $\beta=k-\frac54$, $A=(\alpha+1)\beta e^{k+1}$ (Lemma~\ref{lem:exp}), $x=\eps_0/B$ and $\eps_0=(\frac45-\frac1\beta)\delta/4$ (Lemma~\ref{lem:balls}), and with $c=(\frac45-\frac1\beta)\delta/(6B)$. Here $\delta=1/(16A^4\beta)$, and $B=(2R+1)(kd_0)^{2R}$ with $R=4k-5$ and an explicit $d_0(k,\alpha)$ (\texttt{d0Of} in \texttt{Random/DegreeBound.lean}). The exported statements keep only the limit.
+\end{itemize}
+\texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} for all four theorems.
+
+\paragraph{The later statements.} After these four theorems, the listings show the formal statements behind the other rows of the first table of this appendix, with the definitions they use (the last group of listings has those that the first four theorems do not need), so that a reader can see each imported hypothesis.
+\begin{itemize}[nosep]
+\item \emph{Every signing.} \texttt{SameSupp w' w} says that two formulas have the same supports, position by position, and \texttt{AllSigns E w} that \texttt{E} holds for every formula with the supports of \texttt{w}. The probability is still over \texttt{w}, but \texttt{AllSigns E w} depends only on its supports.
+\item \emph{Derivations.} An \texttt{ObddRDerivation} is a sequence of OBDDs, each in its own injective order and with its designated label: an axiom has label $\{C\}$ and computes $C$; a conjunction of two earlier lines that share an order has the union of their labels and computes the conjunction of their functions; a reordering has the label and the function of an earlier line. \texttt{Builds} says that the last label is the formula. \texttt{DenseCompileEvent d c} is the robust form of Theorem~\ref{thm:threshold}(i): every derivation whose final label contains a subfamily of density more than $d$ has a line before the last with $2^r\le N+2$, $r>cn$, whose label differs from the final label and has hereditary density at most $d$. \texttt{InterCompileEvent d c} is the same conclusion for the derivations that build the formula. \texttt{LabelFreeCompileEvent d c} is the event of the statement about derivations in Theorem~\ref{thm:threshold}(i), without the conjunct that $F$ contains a subfamily of density greater than $d$: in every derivation, for every line $e$ whose function is that of the formula, some line $j<e$ has $2^r\le N+2$, $r>cn$, does not compute the formula, and has a label of hereditary density at most $d$. \texttt{lemmaR} and \texttt{dense\_of\_implies} are Lemma~\ref{lem:R} and Corollary~\ref{cor:R}. \texttt{PolyCompileEvent K} is the conclusion of part~(ii): one order, axioms and conjunctions only.
+\item \emph{Hypotheses of the conditional results.} \texttt{SuppDense d w} is the dense part of Lemma~\ref{lem:giant}(a), a statement about supports. \texttt{HKM n m k} is the type of $m$-element sets of $k$-subsets of the variables, and \texttt{CompLe E s} says that every connected component of the hypergraph \texttt{E} has at most $s$ vertices. \texttt{Sym (Fin n) k} is Mathlib's type of $k$-multisubsets of the variables, and \texttt{FPSEvent} is the property of~\cite[Thm.~2.2]{FPS13}. In each theorem the hypothesis is the statement that the corresponding event fails with probability tending to $0$ in its own model.
+\item \emph{The final OBDD.} \texttt{FinalObddEvent c} says that the formula is satisfiable and that in every injective order some cut has width at least $2^r$, $r>cn$, with the consequences for every OBDD in that order and for every rectangle cover over that cut.
+\end{itemize}
+
+\paragraph{Key to the docstrings.} The docstrings in the listings name the paper's statements by internal labels: \texttt{thm:main} is Theorem~\ref{thm:main}, \texttt{thm:ext} is Theorem~\ref{thm:ext}, \texttt{thm:threshold} is Theorem~\ref{thm:threshold}, \texttt{thm:final} is Theorem~\ref{thm:final}, \texttt{thm:structp} is Theorem~\ref{thm:structp}, and \texttt{cor:compile} is Corollary~\ref{cor:compile}; ``Lemma R'' and ``Corollary R'' are Lemma~\ref{lem:R} and Corollary~\ref{cor:R}. Where a docstring names part (ii) of \texttt{thm:threshold}, it means the case $\alpha<1/(k(k-1))$, for which the component bound is available; the endpoint $\alpha=1/(k(k-1))$ of Theorem~\ref{thm:threshold}(ii) is pen-and-paper (Remark~\ref{rem:equality}).
+
+\input{lean_excerpt}
+
+\end{document}

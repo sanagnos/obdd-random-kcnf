@@ -1,0 +1,593 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
+\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
+\global\let\oldcontentsline\contentsline
+\gdef\contentsline#1#2#3#4{\oldcontentsline{#1}{#2}{#3}}
+\global\let\oldnewlabel\newlabel
+\gdef\newlabel#1#2{\newlabelxx{#1}#2}
+\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
+\AtEndDocument{\ifx\hyper@anchor\@undefined
+\let\contentsline\oldcontentsline
+\let\newlabel\oldnewlabel
+\fi}
+\fi}
+\global\let\hyper@last\relax 
+\gdef\HyperFirstAtBeginDocument#1{#1}
+\providecommand*\HyPL@Entry[1]{}
+\citation{AKV04}
+\citation{FX13}
+\citation{BIKRS21}
+\citation{DKMP09}
+\citation{DSS22}
+\citation{Vor26}
+\citation{Car26b}
+\citation{OAI26}
+\HyPL@Entry{0<</S/D>>}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{1}{Introduction}{section.1}{}}
+\newlabel{thm:main}{{1.1}{1}{}{theorem.1.1}{}}
+\citation{FX13}
+\citation{IKRS20}
+\citation{BIKRS21}
+\citation{BM26}
+\@writefile{toc}{\contentsline {paragraph}{The proof in one paragraph.}{2}{section*.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{A criterion; reordering and structured lines.}{2}{section*.2}\protected@file@percent }
+\newlabel{thm:struct}{{1.2}{3}{A criterion: expansion implies hardness}{theorem.1.2}{}}
+\newlabel{thm:ext}{{1.3}{3}{}{theorem.1.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Compilation.}{3}{section*.3}\protected@file@percent }
+\newlabel{thm:threshold}{{1.4}{3}{Compilation threshold}{theorem.1.4}{}}
+\citation{Gao03}
+\citation{FP12}
+\citation{FM12}
+\citation{DGMMPR10}
+\citation{FPS13}
+\citation{dCLL26}
+\@writefile{toc}{\contentsline {paragraph}{The final representation.}{4}{section*.4}\protected@file@percent }
+\newlabel{thm:final}{{1.5}{4}{Final OBDD}{theorem.1.5}{}}
+\citation{BCOK14}
+\citation{BCOK14}
+\citation{FPS13}
+\citation{BCOK14}
+\citation{BCOK14}
+\citation{FPS13}
+\citation{DKMP09}
+\citation{BIKRS21}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces The basis of each theorem. \emph  {End to end}: the formal statement has no hypothesis beyond those of the printed one. \emph  {Given} qualifies the machine check, not the theorem: the formal statement has as a hypothesis a statement about random hypergraphs that the paper proves or cites. (G) says that, with high probability, some set of clauses has more than $d$ times as many clauses as variables, for a constant $d>1/(k-1)$; it is the conclusion of Lemma\nobreakspace  {}\ref  {lem:giant}(a), proved here by hand from\nobreakspace  {}\cite  {BCOK14}. (C) is the component bound\nobreakspace  {}\cite  [Thm.\nobreakspace  {}10(i)]{BCOK14}, and (S) is the subgraph-density theorem\nobreakspace  {}\cite  [Thm.\nobreakspace  {}2.2]{FPS13}, in one of the two descriptions of its random model. In Theorem\nobreakspace  {}\ref  {thm:threshold}(i), ``the statement about derivations'' is (i) without its first conjunct and, in the first column, without its last sentence. The checked statements about $F$ hold for every signing. Appendix\nobreakspace  {}\ref  {app:lean} gives the basis of every other numbered statement, the Lean names, and the places where a printed statement says more than its formal version.}}{5}{table.1}\protected@file@percent }
+\newlabel{tab:basis}{{1}{5}{The basis of each theorem. \emph {End to end}: the formal statement has no hypothesis beyond those of the printed one. \emph {Given} qualifies the machine check, not the theorem: the formal statement has as a hypothesis a statement about random hypergraphs that the paper proves or cites. (G) says that, with high probability, some set of clauses has more than $d$ times as many clauses as variables, for a constant $d>1/(k-1)$; it is the conclusion of Lemma~\ref {lem:giant}(a), proved here by hand from~\cite {BCOK14}. (C) is the component bound~\cite [Thm.~10(i)]{BCOK14}, and (S) is the subgraph-density theorem~\cite [Thm.~2.2]{FPS13}, in one of the two descriptions of its random model. In Theorem~\ref {thm:threshold}(i), ``the statement about derivations'' is (i) without its first conjunct and, in the first column, without its last sentence. The checked statements about $F$ hold for every signing. Appendix~\ref {app:lean} gives the basis of every other numbered statement, the Lean names, and the places where a printed statement says more than its formal version}{table.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Two examples, for $k=3$.}{5}{section*.5}\protected@file@percent }
+\citation{Weg00}
+\citation{FX13}
+\citation{AKV04}
+\@writefile{toc}{\contentsline {paragraph}{Scope.}{6}{section*.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What is machine-checked.}{6}{section*.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Preliminaries}{6}{section.2}\protected@file@percent }
+\newlabel{sec:prelim}{{2}{6}{Preliminaries}{section.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Convention.}{6}{section*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Clauses and families.}{6}{section*.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Clause graph and separation.}{6}{section*.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Cuts and width.}{6}{section*.11}\protected@file@percent }
+\newlabel{prop:width}{{2.1}{6}{e.g.~\cite {Weg00}}{theorem.2.1}{}}
+\citation{BSW01}
+\citation{FX13}
+\citation{FX13}
+\@writefile{toc}{\contentsline {paragraph}{$\mathrm  {OBDD}(\wedge )$ refutations.}{7}{section*.12}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The obstacles, and the three steps.}{7}{section*.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}On sub-critical lines, separated crossings force width}{7}{section.3}\protected@file@percent }
+\newlabel{sec:A}{{3}{7}{On sub-critical lines, separated crossings force width}{section.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{A worked example.}{7}{section*.14}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces The worked example in the order $x_1<\dots  <x_{11}$: one row per clause, a filled dot for a positive literal and an open dot for a negative one. The cut $L=\{x_1,x_2,x_3\}$ is dashed. In grey, the four clauses $Z$ of the frozen line $S^+$.}}{8}{figure.1}\protected@file@percent }
+\newlabel{fig:example}{{1}{8}{The worked example in the order $x_1<\dots <x_{11}$: one row per clause, a filled dot for a positive literal and an open dot for a negative one. The cut $L=\{x_1,x_2,x_3\}$ is dashed. In grey, the four clauses $Z$ of the frozen line $S^+$}{figure.1}{}}
+\newlabel{lem:nand}{{3.1}{8}{NAND certificate}{theorem.3.1}{}}
+\newlabel{lem:A}{{3.2}{8}{Sub-critical width}{theorem.3.2}{}}
+\citation{Hall35}
+\newlabel{eq:count}{{1}{9}{A worked example}{equation.3.1}{}}
+\newlabel{lem:steiner}{{3.3}{10}{Steiner count}{theorem.3.3}{}}
+\newlabel{rem:restrict}{{3.4}{10}{Restriction form}{theorem.3.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Density forces crossings in every order}{10}{section.4}\protected@file@percent }
+\newlabel{sec:B}{{4}{10}{Density forces crossings in every order}{section.4}{}}
+\newlabel{lem:B}{{4.1}{10}{Dense $\Rightarrow $ crossing-rich}{theorem.4.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}The deterministic theorem}{10}{section.5}\protected@file@percent }
+\newlabel{sec:D}{{5}{10}{The deterministic theorem}{section.5}{}}
+\citation{IKRS20}
+\citation{BIKRS21}
+\citation{BIKRS21}
+\newlabel{thm:D}{{5.1}{11}{}{theorem.5.1}{}}
+\newlabel{eq:nu}{{2}{11}{The deterministic theorem}{equation.5.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Several orders, and structured lines}{11}{section.6}\protected@file@percent }
+\newlabel{sec:ext}{{6}{11}{Several orders, and structured lines}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{Reordering}{11}{section*.15}\protected@file@percent }
+\newlabel{thm:Dr}{{6.1}{11}{}{theorem.6.1}{}}
+\citation{BM26}
+\citation{BM26}
+\citation{BM26}
+\@writefile{toc}{\contentsline {subsection}{Structured lines}{12}{section*.16}\protected@file@percent }
+\newlabel{sec:struct}{{6}{12}{Structured lines}{section*.17}{}}
+\@writefile{toc}{\contentsline {paragraph}{Systems.}{12}{section*.18}\protected@file@percent }
+\newlabel{thm:Dsdd}{{6.2}{12}{}{theorem.6.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Random $k$-CNFs}{13}{section.7}\protected@file@percent }
+\newlabel{sec:random}{{7}{13}{Random \texorpdfstring {$k$}{k}-CNFs}{section.7}{}}
+\newlabel{lem:exp}{{7.1}{13}{Expansion}{theorem.7.1}{}}
+\newlabel{lem:balls}{{7.2}{13}{Few large balls}{theorem.7.2}{}}
+\citation{LLO12}
+\citation{DEK24}
+\citation{Gao03}
+\citation{BR17}
+\citation{BR16}
+\citation{BR17}
+\citation{BCOK14}
+\citation{CDASV03}
+\citation{CDASV03}
+\citation{GYX11}
+\citation{GRM20}
+\@writefile{toc}{\contentsline {section}{\numberline {8}Compilation}{14}{section.8}\protected@file@percent }
+\newlabel{sec:compile}{{8}{14}{Compilation}{section.8}{}}
+\@writefile{toc}{\contentsline {paragraph}{The picture by number of clauses.}{14}{section*.19}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What is due to the stopping argument.}{14}{section*.20}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{An earlier observation.}{14}{section*.21}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Compilation near and above the threshold. In the fourth row $R=2$ for $k=3$ and $R=1$ for $k\ge 4$; its range is where the exponent, which Remark\nobreakspace  {}\ref  {rem:slow} gives explicitly, grows faster than $\qopname  \relax o{ln}n$; $y$ and $g$ are defined in Lemma\nobreakspace  {}\ref  {lem:giant} and Proposition\nobreakspace  {}\ref  {prop:rate}; ``paper'' means pen-and-paper, and ``no import'' that no theorem on random hypergraphs is used. For constant $0<\alpha <1/(k(k-1))$, given (C), Lean gives each signing an order and a derivation with polynomial-size lines. The construction in the proof gives one order for all signings and subfamilies. In the fifth row ``Lean'' is for the statement about derivations when $\alpha >1/(k-1)$, and given (G) below (Table\nobreakspace  {}\ref  {tab:basis}). \emph  {Left open by these bounds:} for $x=o(n)$, whether polynomial size suffices when $x^3/(n^2\qopname  \relax o{log}n)\to \infty $ and the fourth row does not apply, a range of $x$ whose ends differ by the factor $(\qopname  \relax o{ln}n)^{(2R+2)/3}$, which is not optimized (Remark\nobreakspace  {}\ref  {rem:slow}, ``Limits''); and, wherever upper and lower bounds differ, the growth of the least achievable size (Appendix\nobreakspace  {}\ref  {app:proofs}, the subsection on numbers of clauses near the threshold).}}{15}{table.2}\protected@file@percent }
+\newlabel{tab:regimes}{{2}{15}{Compilation near and above the threshold. In the fourth row $R=2$ for $k=3$ and $R=1$ for $k\ge 4$; its range is where the exponent, which Remark~\ref {rem:slow} gives explicitly, grows faster than $\ln n$; $y$ and $g$ are defined in Lemma~\ref {lem:giant} and Proposition~\ref {prop:rate}; ``paper'' means pen-and-paper, and ``no import'' that no theorem on random hypergraphs is used. For constant $0<\alpha <1/(k(k-1))$, given (C), Lean gives each signing an order and a derivation with polynomial-size lines. The construction in the proof gives one order for all signings and subfamilies. In the fifth row ``Lean'' is for the statement about derivations when $\alpha >1/(k-1)$, and given (G) below (Table~\ref {tab:basis}). \emph {Left open by these bounds:} for $x=o(n)$, whether polynomial size suffices when $x^3/(n^2\log n)\to \infty $ and the fourth row does not apply, a range of $x$ whose ends differ by the factor $(\ln n)^{(2R+2)/3}$, which is not optimized (Remark~\ref {rem:slow}, ``Limits''); and, wherever upper and lower bounds differ, the growth of the least achievable size (Appendix~\ref {app:proofs}, the subsection on numbers of clauses near the threshold)}{table.2}{}}
+\newlabel{cor:compile}{{8.1}{15}{Compilation}{theorem.8.1}{}}
+\citation{BCOK14}
+\citation{FPV05}
+\newlabel{lem:giant}{{8.2}{16}{The giant component}{theorem.8.2}{}}
+\newlabel{prop:rate}{{8.3}{16}{Compilation along a feedback set}{theorem.8.3}{}}
+\citation{BCOK14}
+\citation{SPS85}
+\citation{BCOK14}
+\citation{Gao03}
+\@writefile{toc}{\contentsline {paragraph}{The robust form of Theorem\nobreakspace  {}\ref  {thm:threshold}(i).}{17}{section*.22}\protected@file@percent }
+\citation{FPS13}
+\citation{FPS13}
+\@writefile{toc}{\contentsline {subsection}{The final representation}{18}{section*.23}\protected@file@percent }
+\newlabel{sec:final}{{8}{18}{The final representation}{section*.24}{}}
+\newlabel{prop:final}{{8.4}{18}{Final width}{theorem.8.4}{}}
+\newlabel{lem:fps}{{8.5}{18}{Sub-criticality below $\aorient (k)$}{theorem.8.5}{}}
+\@writefile{toc}{\contentsline {subsection}{Implied clauses}{19}{section*.25}\protected@file@percent }
+\newlabel{sec:R}{{8}{19}{Implied clauses}{section*.26}{}}
+\newlabel{lem:R}{{8.6}{19}{Implied clauses need large near-critical witnesses}{theorem.8.6}{}}
+\newlabel{cor:R}{{8.7}{19}{Equivalent subfamilies are dense}{theorem.8.7}{}}
+\newlabel{cor:essential}{{8.8}{19}{Below $\aorient (k)$ every clause is essential}{theorem.8.8}{}}
+\citation{Lean4}
+\citation{mathlib}
+\citation{OAIrepo}
+\citation{AKV04}
+\citation{BIKS18}
+\@writefile{toc}{\contentsline {section}{\numberline {9}Formal verification}{20}{section.9}\protected@file@percent }
+\newlabel{sec:formal}{{9}{20}{Formal verification}{section.9}{}}
+\@writefile{toc}{\contentsline {paragraph}{One file to read, one command to run.}{20}{section*.27}\protected@file@percent }
+\citation{AKV04}
+\citation{BCOK14}
+\citation{CKP18}
+\citation{dCLL26}
+\citation{dCLL26}
+\citation{LPR03}
+\citation{dCLL26}
+\citation{Gao03}
+\@writefile{toc}{\contentsline {section}{\numberline {10}Discussion}{21}{section.10}\protected@file@percent }
+\newlabel{sec:disc}{{10}{21}{Discussion}{section.10}{}}
+\@writefile{toc}{\contentsline {paragraph}{Weakening and Cutting Planes.}{21}{section*.28}\protected@file@percent }
+\newlabel{prop:weak}{{10.1}{21}{}{theorem.10.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Symbolic and knowledge-compilation solvers.}{21}{section*.29}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The final representation.}{21}{section*.30}\protected@file@percent }
+\citation{LLO12}
+\citation{FPS13}
+\citation{FX13}
+\citation{DEK24}
+\citation{A26b}
+\bibcite{A26b}{1}
+\@writefile{toc}{\contentsline {paragraph}{Open problems.}{22}{section*.31}\protected@file@percent }
+\bibcite{AV01}{2}
+\bibcite{ACMS20}{3}
+\bibcite{AKV04}{4}
+\bibcite{BL15}{5}
+\bibcite{BCOK14}{6}
+\bibcite{BSW01}{7}
+\bibcite{BM26}{8}
+\bibcite{BR16}{9}
+\bibcite{BR17}{10}
+\bibcite{BCMS15}{11}
+\bibcite{BCMS16}{12}
+\bibcite{BS14}{13}
+\bibcite{BIKRS21}{14}
+\bibcite{BIKS18}{15}
+\bibcite{Car26}{16}
+\bibcite{Car26b}{17}
+\bibcite{CS88}{18}
+\bibcite{CDASV03}{19}
+\bibcite{CKP18}{20}
+\bibcite{Dar11}{21}
+\bibcite{dC23}{22}
+\bibcite{dCLL26}{23}
+\bibcite{dCM22}{24}
+\bibcite{Lean4}{25}
+\bibcite{DKMP09}{26}
+\bibcite{DGMMPR10}{27}
+\bibcite{DSS22}{28}
+\bibcite{DEK24}{29}
+\bibcite{FPV05}{30}
+\bibcite{FPPR22}{31}
+\bibcite{FP12}{32}
+\bibcite{FPS13}{33}
+\bibcite{FX13}{34}
+\bibcite{FM12}{35}
+\bibcite{Gam26}{36}
+\bibcite{GYX11}{37}
+\bibcite{Gao03}{38}
+\bibcite{GZ03}{39}
+\bibcite{GRM20}{40}
+\bibcite{Hall35}{41}
+\bibcite{Hoe63}{42}
+\bibcite{HP17}{43}
+\bibcite{IKRS20}{44}
+\bibcite{IO24}{45}
+\bibcite{IRS22}{46}
+\bibcite{Jar11}{47}
+\bibcite{Kra08}{48}
+\bibcite{LPR03}{49}
+\bibcite{LLO12}{50}
+\bibcite{LWX15}{51}
+\bibcite{mathlib}{52}
+\bibcite{OAI26}{53}
+\bibcite{OAIrepo}{54}
+\bibcite{PS14}{55}
+\bibcite{PD08}{56}
+\bibcite{PD10}{57}
+\bibcite{Raz14}{58}
+\bibcite{RSSY25}{59}
+\bibcite{Som15}{60}
+\bibcite{SPS85}{61}
+\bibcite{Seg07}{62}
+\bibcite{Sok24}{63}
+\bibcite{Tve17}{64}
+\bibcite{TSZ09}{65}
+\bibcite{Vor26}{66}
+\bibcite{Weg00}{67}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Formal verification: the formal statements, and the basis of each result}{27}{appendix.A}\protected@file@percent }
+\newlabel{app:lean}{{A}{27}{Formal verification: the formal statements, and the basis of each result}{appendix.A}{}}
+\@writefile{toc}{\contentsline {paragraph}{How to read the statements.}{27}{section*.34}\protected@file@percent }
+\citation{BCOK14}
+\citation{BCOK14}
+\citation{FPS13}
+\citation{BCOK14}
+\@writefile{toc}{\contentsline {subsection}{The basis of each result}{29}{section*.35}\protected@file@percent }
+\newlabel{app:tables}{{A}{29}{The basis of each result}{section*.36}{}}
+\@writefile{toc}{\contentsline {paragraph}{The three hypotheses of the conditional results.}{29}{section*.37}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Notes on the theorems of the introduction and their basis.}{29}{section*.38}\protected@file@percent }
+\citation{FPS13}
+\gdef \LT@i {\LT@entry 
+    {1}{149.14192pt}\LT@entry 
+    {1}{80.84969pt}\LT@entry 
+    {1}{221.99161pt}}
+\gdef \LT@ii {\LT@entry 
+    {1}{194.11726pt}\LT@entry 
+    {1}{257.85901pt}}
+\@writefile{toc}{\contentsline {paragraph}{Lemmas and intermediate statements.}{31}{section*.39}\protected@file@percent }
+\citation{BCOK14}
+\citation{FPS13}
+\citation{BCOK14}
+\citation{BR17}
+\citation{BR17}
+\citation{BR16}
+\citation{BR17}
+\@writefile{toc}{\contentsline {section}{\numberline {B}The worked example in full}{34}{appendix.B}\protected@file@percent }
+\newlabel{app:example}{{B}{34}{The worked example in full}{appendix.B}{}}
+\citation{BM26}
+\citation{BCMS16}
+\@writefile{toc}{\contentsline {section}{\numberline {C}Structured lines: proofs and conventions}{35}{appendix.C}\protected@file@percent }
+\newlabel{app:conv}{{C}{35}{Structured lines: proofs and conventions}{appendix.C}{}}
+\@writefile{toc}{\contentsline {paragraph}{Crossings in every vtree, and rectangles.}{35}{section*.40}\protected@file@percent }
+\newlabel{lem:Bv}{{C.1}{35}{Dense $\Rightarrow $ crossing-rich, vtree version}{theorem.C.1}{}}
+\newlabel{lem:rect}{{C.2}{35}{Rectangle covers}{theorem.C.2}{}}
+\citation{PD08}
+\citation{BM26}
+\citation{BM26}
+\citation{PD10}
+\citation{BCMS16}
+\citation{PD10}
+\citation{BCMS16}
+\citation{BM26}
+\@writefile{toc}{\contentsline {paragraph}{Size conventions and rectangles.}{36}{section*.41}\protected@file@percent }
+\newlabel{lem:sdnnf}{{C.3}{36}{Rectangles from structured circuits}{theorem.C.3}{}}
+\citation{BM26}
+\citation{Dar11}
+\citation{BL15}
+\citation{BM26}
+\citation{BL15}
+\@writefile{toc}{\contentsline {paragraph}{The proof of Theorem\nobreakspace  {}\ref  {thm:Dsdd}.}{37}{section*.42}\protected@file@percent }
+\citation{PD10}
+\citation{BCMS16}
+\citation{PD08}
+\citation{BM26}
+\citation{BM26}
+\citation{BM26}
+\citation{BM26}
+\citation{BM26}
+\citation{dCM22}
+\citation{IRS22}
+\citation{IRS22}
+\citation{BM26}
+\citation{BM26}
+\newlabel{rem:sdnnf}{{C.4}{38}{Non-deterministic structured DNNF}{theorem.C.4}{}}
+\@writefile{toc}{\contentsline {paragraph}{The systems.}{38}{section*.43}\protected@file@percent }
+\citation{BM26}
+\citation{PD08}
+\citation{PD10}
+\citation{BCMS16}
+\citation{BCMS16}
+\citation{BM26}
+\citation{BCMS16}
+\citation{BL15}
+\citation{BL15}
+\citation{BM26}
+\citation{BM26}
+\citation{Dar11}
+\@writefile{toc}{\contentsline {paragraph}{The ambient variable set.}{39}{section*.44}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Circuits.}{39}{section*.45}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{SDDs.}{39}{section*.46}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {D}Deferred proofs and remarks}{40}{appendix.D}\protected@file@percent }
+\newlabel{app:proofs}{{D}{40}{Deferred proofs and remarks}{appendix.D}{}}
+\@writefile{toc}{\contentsline {subsection}{Sections\nobreakspace  {}\ref  {sec:A} and\nobreakspace  {}\ref  {sec:D}: remarks on Lemma\nobreakspace  {}\ref  {lem:A} and on separation}{40}{section*.47}\protected@file@percent }
+\newlabel{rem:lemA}{{D.1}{40}{}{theorem.D.1}{}}
+\newlabel{rem:sep}{{D.2}{40}{Separation in $S$ or in $F$}{theorem.D.2}{}}
+\@writefile{toc}{\contentsline {subsection}{The criterion of Theorem\nobreakspace  {}\ref  {thm:struct} with explicit constants}{41}{section*.48}\protected@file@percent }
+\newlabel{sec:structp}{{D}{41}{The criterion of Theorem~\ref {thm:struct} with explicit constants}{section*.49}{}}
+\newlabel{thm:structp}{{D.3}{41}{Theorem~\ref {thm:struct}, explicit form}{theorem.D.3}{}}
+\newlabel{rem:k2}{{D.4}{42}{Why $\beta >k/2$, and $k=2$}{theorem.D.4}{}}
+\@writefile{toc}{\contentsline {subsection}{Section\nobreakspace  {}\ref  {sec:random}: the ball lemma, and other random models}{42}{section*.50}\protected@file@percent }
+\newlabel{rem:models}{{D.5}{43}{Other random models}{theorem.D.5}{}}
+\citation{BCOK14}
+\citation{BCOK14}
+\citation{BCOK14}
+\citation{BCOK14}
+\@writefile{toc}{\contentsline {subsection}{Section\nobreakspace  {}\ref  {sec:compile}: the giant component, and compilation along a feedback set}{44}{section*.51}\protected@file@percent }
+\newlabel{rem:compile}{{D.6}{44}{A lower density threshold}{theorem.D.6}{}}
+\citation{BR17}
+\citation{Weg00}
+\citation{BCOK14}
+\citation{BR17}
+\citation{BR17}
+\newlabel{rem:signs}{{D.7}{47}{Uniformity over signs}{theorem.D.7}{}}
+\citation{FPS13}
+\citation{FPS13}
+\citation{FPS13}
+\citation{FPS13}
+\@writefile{toc}{\contentsline {subsection}{Section\nobreakspace  {}\ref  {sec:compile}: the final representation}{48}{section*.52}\protected@file@percent }
+\citation{FPS13}
+\citation{FPS13}
+\citation{FPS13}
+\citation{DGMMPR10}
+\citation{FPS13}
+\@writefile{toc}{\contentsline {subsection}{Section\nobreakspace  {}\ref  {sec:compile}: notes on Lemma\nobreakspace  {}\ref  {lem:R}, and the proof of Corollary\nobreakspace  {}\ref  {cor:essential}}{50}{section*.53}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{What follows from what: final size, earlier lines, and the shared order}{50}{section*.54}\protected@file@percent }
+\newlabel{app:compare}{{D}{50}{What follows from what: final size, earlier lines, and the shared order}{section*.55}{}}
+\@writefile{toc}{\contentsline {paragraph}{What Theorem\nobreakspace  {}\ref  {thm:threshold}(i) adds, and what it does not.}{50}{section*.56}\protected@file@percent }
+\citation{DGMMPR10}
+\citation{Weg00}
+\newlabel{rem:product}{{D.8}{51}{A large final OBDD forces a large earlier line}{theorem.D.8}{}}
+\citation{DGMMPR10}
+\newlabel{rem:halves}{{D.9}{52}{Without a shared order, the last line can be the only large one}{theorem.D.9}{}}
+\newlabel{rem:dstop}{{D.10}{53}{Refutations without a shared order, for $k\ge 4$}{theorem.D.10}{}}
+\citation{BCOK14}
+\citation{Hoe63}
+\@writefile{toc}{\contentsline {subsection}{Near the threshold: numbers of clauses with $m/n\to 1/(k(k-1))$}{54}{section*.57}\protected@file@percent }
+\newlabel{app:near}{{D}{54}{Near the threshold: numbers of clauses with $m/n\to 1/(k(k-1))$}{section*.58}{}}
+\newlabel{rem:equality}{{D.11}{54}{Polynomial compilation up to and including the threshold}{theorem.D.11}{}}
+\newlabel{eq:twocol}{{3}{54}{Polynomial compilation up to and including the threshold}{equation.D.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Further above the threshold: a factor $2^t$.}{55}{section*.59}\protected@file@percent }
+\citation{BR17}
+\citation{BR16}
+\citation{BR16}
+\@writefile{toc}{\contentsline {paragraph}{Sublinear excess: a factor $2^{O(x^3/n^2)}$.}{56}{section*.60}\protected@file@percent }
+\citation{BR16}
+\citation{BR17}
+\citation{BR16}
+\citation{BR16}
+\citation{BR16}
+\citation{BR16}
+\citation{BR17}
+\newlabel{rem:slow}{{D.12}{58}{A lower bound just above the threshold}{theorem.D.12}{}}
+\citation{BR17}
+\@writefile{toc}{\contentsline {paragraph}{Near the threshold: what the bounds leave open.}{63}{section*.63}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{A by-product: path-width and tree-width of the primal graph above the threshold}{63}{section*.64}\protected@file@percent }
+\newlabel{app:width}{{D}{63}{A by-product: path-width and tree-width of the primal graph above the threshold}{section*.65}{}}
+\newlabel{rem:width}{{D.13}{63}{Path-width and tree-width of the primal graph}{theorem.D.13}{}}
+\citation{BCOK14}
+\citation{BCOK14}
+\citation{Gao03}
+\citation{LWX15}
+\citation{IO24}
+\citation{BIKRS21}
+\citation{BIKRS21}
+\@writefile{toc}{\contentsline {section}{\numberline {E}Related work and scope in detail}{65}{appendix.E}\protected@file@percent }
+\newlabel{app:related}{{E}{65}{Related work and scope in detail}{appendix.E}{}}
+\@writefile{toc}{\contentsline {subsection}{Scope}{65}{section*.66}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Systems.}{65}{section*.67}\protected@file@percent }
+\citation{FPS13}
+\citation{DGMMPR10}
+\citation{FPS13}
+\citation{TSZ09}
+\citation{Seg07}
+\citation{Kra08}
+\citation{IKRS20}
+\citation{IRS22}
+\citation{BIKRS21}
+\citation{BIKRS21}
+\citation{IO24}
+\citation{dC23}
+\citation{dCM22}
+\citation{BM26}
+\citation{BM26}
+\citation{BCMS15}
+\citation{BM26}
+\citation{BM26}
+\citation{BM26}
+\citation{BM26}
+\citation{CS88}
+\citation{BSW01}
+\citation{BM26}
+\citation{dCM22}
+\citation{IRS22}
+\@writefile{toc}{\contentsline {paragraph}{Constants.}{66}{section*.68}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The cuckoo threshold.}{66}{section*.69}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Hypotheses.}{66}{section*.70}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{Related work}{66}{section*.71}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Related work on OBDD-based systems.}{66}{section*.72}\protected@file@percent }
+\citation{AKV04}
+\citation{AKV04}
+\citation{AKV04}
+\citation{CS88}
+\citation{BIKS18}
+\citation{GZ03}
+\citation{Tve17}
+\citation{BIKS18}
+\citation{BSW01}
+\citation{BIKRS21}
+\citation{BIKRS21}
+\citation{Jar11}
+\citation{BIKS18}
+\citation{BIKRS21}
+\citation{Car26}
+\@writefile{toc}{\contentsline {paragraph}{The system of Atserias, Kolaitis and Vardi.}{67}{section*.73}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Why no known simulation gives Theorem\nobreakspace  {}\ref  {thm:main}.}{67}{section*.74}\protected@file@percent }
+\citation{FX13}
+\citation{FX13}
+\citation{FX13}
+\citation{FX13}
+\citation{FX13}
+\citation{FX13}
+\citation{FX13}
+\citation{CS88}
+\citation{FX13}
+\@writefile{toc}{\contentsline {paragraph}{Relation to Friedman--Xu.}{68}{section*.75}\protected@file@percent }
+\citation{FX13}
+\citation{BS14}
+\citation{BS14}
+\citation{Raz14}
+\citation{FX13}
+\citation{ACMS20}
+\citation{BCMS15}
+\citation{BS14}
+\citation{BCMS15}
+\citation{Gao03}
+\citation{Gao03}
+\citation{LLO12}
+\citation{PS14}
+\citation{DEK24}
+\citation{DEK24}
+\citation{DEK24}
+\citation{LWX15}
+\citation{LLO12}
+\citation{dCLL26}
+\@writefile{toc}{\contentsline {paragraph}{Final-representation bounds.}{69}{section*.76}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Widths of sparse random graphs and hypergraphs.}{69}{section*.77}\protected@file@percent }
+\citation{FPV05}
+\citation{dCLL26}
+\citation{Gao03}
+\citation{LLO12}
+\citation{LWX15}
+\@writefile{toc}{\contentsline {paragraph}{What a bound on a width gives for OBDDs, and what it does not.}{70}{section*.78}\protected@file@percent }
+\citation{DEK24}
+\citation{DEK24}
+\citation{DEK24}
+\citation{CDASV03}
+\citation{AV01}
+\citation{Seg07}
+\citation{CDASV03}
+\citation{AV01}
+\citation{CDASV03}
+\citation{CDASV03}
+\citation{Som15}
+\citation{CDASV03}
+\citation{Seg07}
+\citation{AV01}
+\citation{GYX11}
+\citation{GRM20}
+\citation{GRM20}
+\citation{GRM20}
+\@writefile{toc}{\contentsline {paragraph}{The experiments of Coarfa et al., and the CUDD package.}{71}{section*.79}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Later experiments on knowledge compilers.}{71}{section*.80}\protected@file@percent }
+\citation{AKV04}
+\citation{BIKS18}
+\citation{HP17}
+\citation{FPPR22}
+\citation{BIKRS21}
+\citation{HP17}
+\citation{FPPR22}
+\citation{Sok24}
+\citation{RSSY25}
+\citation{BIKRS21}
+\@writefile{toc}{\contentsline {paragraph}{Weakening and Cutting Planes.}{72}{section*.81}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Random partitions and communication.}{72}{section*.82}\protected@file@percent }
+\citation{BCOK14}
+\citation{BIKS18}
+\citation{Tve17}
+\citation{Tve17}
+\citation{BIKS18}
+\citation{BIKS18}
+\citation{Jar11}
+\citation{BIKS18}
+\citation{BIKRS21}
+\citation{Som15}
+\citation{CDASV03}
+\citation{CDASV03}
+\citation{AV01}
+\citation{CDASV03}
+\citation{Seg07}
+\citation{FX13}
+\citation{AKV04}
+\citation{IKRS20}
+\citation{BIKRS21}
+\citation{BIKRS21}
+\@writefile{toc}{\contentsline {section}{\numberline {F}Sources}{73}{appendix.F}\protected@file@percent }
+\newlabel{app:sources}{{F}{73}{Sources}{appendix.F}{}}
+\citation{BCMS15}
+\citation{BM26}
+\citation{BR17}
+\citation{BR16}
+\citation{BR17}
+\citation{BS14}
+\citation{DKMP09}
+\citation{Vor26}
+\citation{Car26b}
+\citation{OAI26}
+\citation{Gam26}
+\citation{Vor26}
+\citation{Car26b}
+\citation{OAI26}
+\citation{Vor26}
+\citation{Car26b}
+\citation{OAI26}
+\citation{OAI26}
+\citation{Car26b}
+\citation{Gam26}
+\citation{OAI26}
+\citation{Gam26}
+\citation{DKMP09}
+\citation{DSS22}
+\citation{DGMMPR10}
+\citation{FM12}
+\citation{FPS13}
+\citation{FX13}
+\citation{DGMMPR10}
+\citation{A26b}
+\citation{dCLL26}
+\citation{LLO12}
+\citation{ACMS20}
+\citation{BIKRS21}
+\citation{FPPR22}
+\citation{HP17}
+\citation{SPS85}
+\citation{BCOK14}
+\citation{BCOK14}
+\citation{SPS85}
+\citation{LPR03}
+\citation{Gao03}
+\citation{LLO12}
+\citation{PS14}
+\citation{DEK24}
+\citation{GYX11}
+\citation{GRM20}
+\citation{FPV05}
+\citation{LWX15}
+\gdef \@abspage@last{76}

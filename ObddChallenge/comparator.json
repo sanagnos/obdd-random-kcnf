@@ -1,0 +1,11 @@
+{
+    "challenge_module": "Challenge",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "ObddLB.random_kcnf_obdd_size_semantic",
+        "ObddLB.random_kcnf_obddr_size_semantic",
+        "ObddLB.random_kcnf_obdd_size_allsigns",
+        "ObddLB.random_kcnf_labelfree_above_allsigns"
+    ],
+    "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

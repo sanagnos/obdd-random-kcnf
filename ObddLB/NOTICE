@@ -1,0 +1,12 @@
+ObddLB: a Lean 4 formalization of exponential lower bounds for OBDD(∧) refutations
+of random k-CNFs, in every variable order.
+
+Copyright 2026 Stelios Anagnostopoulos
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes code adapted from openai/math
+(https://github.com/openai/math, commit 7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a),
+licensed under the Apache License, Version 2.0 (see LICENSE-openai-math).
+The adapted code is in ObddLB/Random/Vendor.lean; its header lists the source
+files and the modifications.

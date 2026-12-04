@@ -1,0 +1,156 @@
+name: Lean build and axiom audit
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      # elan v4.2.4, the release binary, checked against its SHA-256 (the digest GitHub publishes
+      # for this asset). elan then installs the toolchain named in ObddLB/lean-toolchain.
+      - name: Install elan v4.2.4 (pinned binary and checksum)
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/elan.tar.gz" \
+            https://github.com/leanprover/elan/releases/download/v4.2.4/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "42b94d4244e8353142c456ec0e4ca6528fd898a6c604d4059f494e706e431f63  $RUNNER_TEMP/elan.tar.gz" \
+            | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      # Retried once: in every local run from an empty cache (2026-11-10) the first attempt reported 2 to 4 failed downloads
+      # (connection resets) and exited 1, and the second found nothing left to download.
+      - name: Fetch prebuilt Mathlib
+        working-directory: ObddLB
+        run: lake exe cache get || lake exe cache get
+
+      - name: Build
+        working-directory: ObddLB
+        run: lake build
+
+      # Audit.lean is generated from the paper's formal-verification section (the step "Paper
+      # appendix ..." below fails if it is not), so the expected number of lines is read from it:
+      # one per `#print axioms`, each naming only the three standard axioms.
+      - name: Axiom audit (only propext, Classical.choice, Quot.sound allowed)
+        working-directory: ObddLB
+        shell: bash
+        run: |
+          lake env lean Audit.lean 2>&1 | tee audit.txt
+          names=$(grep -c '^#print axioms ' Audit.lean)
+          extra=$(grep 'depends on axioms' audit.txt | sed 's/.*\[//; s/\]//' | tr ',' '\n' \
+                  | tr -d ' ' | grep -vxE 'propext|Classical.choice|Quot.sound' || true)
+          if [ -n "$extra" ]; then echo "Unexpected axioms: $extra"; exit 1; fi
+          if grep -qE 'sorry|error' audit.txt; then echo "sorry or error in the audit"; exit 1; fi
+          lines=$(grep -cE 'depends on axioms|does not depend on any axioms' audit.txt)
+          echo "audited names: $names; audit lines: $lines"
+          test "$names" -gt 0
+          test "$lines" -eq "$names"
+
+      # Kernel replay: leanchecker (shipped with the Lean toolchain) re-checks every declaration of
+      # a module in the kernel, against the environment of its imports as loaded from their compiled
+      # files. It covers our modules only: Mathlib is not replayed (no --fresh).
+      # One module per call, on purpose: given several modules (or the prefix `ObddLB`), leanchecker
+      # replays them in parallel tasks that each load their own copy of the Mathlib environment;
+      # on a 16 GB machine that was killed by the OOM killer at 11.7 GB. One module per call peaks
+      # at one environment (measured 2026-11-10 at these sources: at most 2.4 GB and 18 s per
+      # module, 8 min for the 42 modules). The root ObddLB.lean has imports only; every other module is replayed.
+      - name: Kernel replay of every ObddLB module (leanchecker, one module per call)
+        working-directory: ObddLB
+        shell: bash
+        run: |
+          mods=$(find ObddLB -name '*.lean' | sed 's|\.lean$||; s|/|.|g' | sort)
+          test -n "$mods"
+          for m in $mods; do
+            out=$(lake env leanchecker -v "$m" 2>&1) || { echo "$out"; echo "leanchecker failed on $m"; exit 1; }
+            test "$out" = "replaying $m" || { echo "$out"; echo "unexpected leanchecker output for $m"; exit 1; }
+            echo "$out: ok"
+          done
+
+      # The same command checks, from the sources, that ObddChallenge/ fits ObddLB/ (see the
+      # job `challenge` below for what is built and what is not run).
+      - name: Paper appendix, Lean line counts, cited theorem numbers and Audit.lean are current
+        run: python3 -I tools/lean_excerpt.py --src ObddLB --out paper/lean_excerpt.tex --check
+
+      - name: Worked example of Section 3 (brute force)
+        run: python3 -I tools/example_check.py
+
+      - name: Two-colour identity of the last appendix, exact on small cases
+        run: python3 -I tools/twocolour_check.py
+
+      - name: Exactly two PDFs, paper/main.pdf and the ancillary paper/lean_statements.pdf
+        run: test "$(git ls-files '*.pdf' | sort | tr '\n' ' ')" = "paper/lean_statements.pdf paper/main.pdf "
+
+  # The challenge package ObddChallenge/: one file of statements (Challenge.lean, with `sorry` for
+  # the proofs), small examples (Sanity.lean), and Solution.lean, which imports the proofs from
+  # ../ObddLB. A separate job, because the package has its own .lake with its own copy of Mathlib's
+  # compiled files (about 8 GB), and one runner's disk does not hold two.
+  #
+  # WHAT THIS JOB DOES ON EVERY PUSH: it builds Challenge and Sanity with Mathlib alone, requires
+  # one `sorry` warning per theorem of comparator.json and none in Sanity.lean, and builds Solution
+  # (that is, ObddLB again, through the challenge package).
+  #
+  # WHAT IT DOES NOT DO ON A PUSH: the comparison itself, `bash check.sh` (Comparator). That needs a
+  # systemd user session (check.sh and tools.sh call `systemd-run --user`), Landlock, Go and cargo
+  # to build the tools, and about 7 GB of memory (largest process measured: 6.6 GB). It has NOT
+  # been run on a GitHub-hosted runner: we do not know that a user session is available there, and
+  # the 7 GB runners of private repositories are too small. The last step runs it only when the
+  # workflow is started by hand (workflow_dispatch) and is UNTESTED; if it fails there, that says
+  # nothing about the proofs. The check was run locally; the record is in ObddChallenge/README.md.
+  challenge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Install elan v4.2.4 (pinned binary and checksum)
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/elan.tar.gz" \
+            https://github.com/leanprover/elan/releases/download/v4.2.4/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "42b94d4244e8353142c456ec0e4ca6528fd898a6c604d4059f494e706e431f63  $RUNNER_TEMP/elan.tar.gz" \
+            | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch prebuilt Mathlib (for the challenge package)
+        working-directory: ObddChallenge
+        run: lake exe cache get || lake exe cache get
+
+      - name: Build Challenge and Sanity (Mathlib only); one sorry per challenge theorem
+        working-directory: ObddChallenge
+        shell: bash
+        run: |
+          lake build Challenge Sanity 2>&1 | tee build.txt
+          want=$(python3 -I -c 'import json; print(len(json.load(open("comparator.json"))["theorem_names"]))')
+          got=$(grep -c 'Challenge\.lean:[0-9:]* declaration uses `sorry`' build.txt || true)
+          echo "sorry warnings in Challenge.lean: $got; theorems in comparator.json: $want"
+          test "$want" -gt 0
+          test "$got" -eq "$want"
+          if grep -q 'Sanity\.lean.*sorry' build.txt; then echo "sorry in Sanity.lean"; exit 1; fi
+          if grep -q -E '\] (Built|Building|Replayed|Compiling) ObddLB([. ]|$)' build.txt; then echo "the build of Challenge and Sanity touched ObddLB"; exit 1; fi
+
+      - name: Build Solution (the proofs in ../ObddLB, through the challenge package)
+        working-directory: ObddChallenge
+        run: lake build Solution
+
+      # UNTESTED on hosted runners; see the comment at the top of this job.
+      - name: Comparator and nanoda (manual runs only)
+        if: github.event_name == 'workflow_dispatch'
+        working-directory: ObddChallenge
+        shell: bash
+        run: |
+          sudo loginctl enable-linger "$USER" || true
+          export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+          NANODA=1 bash tools.sh
+          NANODA=1 bash check.sh 2>&1 | tee check.txt
+          test "$(tail -1 check.txt)" = "Your solution is okay!"
+          grep -q 'nanoda kernel accepts the solution' check.txt

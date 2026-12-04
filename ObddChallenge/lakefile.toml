@@ -1,0 +1,30 @@
+name = "ObddChallenge"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Sanity"]
+
+# The same options as ../ObddLB/lakefile.toml, so that the definitions copied into
+# Challenge.lean elaborate to the same terms as the originals.
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.34.1"
+
+# Needed only by Solution.lean. Challenge.lean and Sanity.lean import Mathlib alone.
+[[require]]
+name = "ObddLB"
+path = "../ObddLB"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Sanity"
+
+[[lean_lib]]
+name = "Solution"
